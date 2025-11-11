@@ -1,8 +1,8 @@
-Welcome to the ShoeBot wiki! For now, it looks like a copy-paste of the README (because it is), but more excellent content is on its way!
+Welcome to the ShoeBot wiki! For now, it looks like a copy-paste of the README (because it mostly is), but more excellent content is on its way!
 
 ## Table of Contents
 - [Statement of Purpose](#statement-of-purpose)
-- [Quick-Start Guide](#quick-start-guide)
+- [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started)
 - [Module Descriptions](#module-descriptions)
 - [Hardware](#hardware)
   - [Printed Components and Module Fit](#printed-components-and-module-fit)
@@ -31,14 +31,6 @@ iron. Additional custom hardware files are provided to facilitate wiring, but ar
 
 The guiding philosophy is that if you have a box, soldering iron, basic fasteners, and a 3D printer then you should be 
 able to put this system together.
-
-## Quick-Start Guide
-The Quick-Start Guide (coming soon) will walk you through the minimal configuration needed to get the system up and running. 
-This includes all required materials, recommended print settings, and step-by-step instructions for assembling and testing 
-the basic "Wheels" module.
-
-While waiting for the full quickstart guide, please enjoy the [Printing directions excerpt](./docs/ShoeBot_Print_Guide.pdf) that covers cloning the repository as well as the basic print orientations
-for each of the 3D printed components.
 
 ## Module Descriptions
 
