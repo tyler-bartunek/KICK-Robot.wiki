@@ -1,3 +1,9 @@
-This page's purpose is going to be to serve as the landing page for the quick-start guide(s). 
+This page's purpose is to get you from zero to "Wheels" module and introduce the system at a practical level. 
 
-Once the contents of that guide are finalized, they will be found here!
+Much of the content of this page is coming soon, but once complete will include:
+
+* Required materials
+* [Printing directions](./docs/ShoeBot_Print_Guide.pdf)
+* Assembly instructions for the "Wheels" module
+* Wiring Guide (possibly)
+* First "Wheels" module program
