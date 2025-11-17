@@ -1,3 +1,4 @@
+**Note: hyperlinked images that point to nowhere are coming soon**
 
 ## Table of Contents
 - [Statement of Purpose](#statement-of-purpose)
@@ -28,10 +29,14 @@ that is clipped to the bottom of the box of interest. Each rail is 60 mm wide at
 at a 45 degree diagonal down the length for additional security at the connection. Each ridge is dimensioned to be 7.8 mm
 wide, with 8.2 mm troughs between ridges. 
 
+[Ridge diagram and rail shape]()
+
 You will notice that there are two styles of rails provided in the module, one referred to in the hardware files as "BaseMount"
 and another that specifies "BaseMount_Clips". The latter files have the actual clips intended for attaching the rail system
 to the exterior of the box through the necessary holes to be cut, while the former simply connect these clipped pieces. For
-maximum stability of design, it is recommended to alternate the rail pieces during assembly, e.g., clip - connector - clip. 
+maximum stability of design, it is recommended to alternate the rail pieces during assembly, e.g., clip - connector - clip.
+
+[Rail assembly diagram]() 
 
 ### Power distribution
 The ShoeBot is designed to be powered by a single 4S LiPo battery, though there is a place provided to place a backup 
@@ -40,6 +45,8 @@ dirty estimate of the state of charge for the battery via the voltage measured b
 
 From there, the power goes to one of four buck and buck-boost modules to regulate at either a steady 3.3, 5, or 12 V.
 This specifically looks like:
+
+[Power distribution diagram]()
 
 - Battery -> S18F12V20: obtain 12V supply for actuators.
 - Battery -> LM2596: obtain 3.3V supply for module controllers (Pi Picos). 
@@ -55,7 +62,7 @@ This is coming soon, but once it is developed and tested this section will have 
 the way that the pi will continuously monitor the battery level as well as scan the modules and check for valid
 configurations.
 
-[diagram coming soon]()
+[flow chart]()
 
 ## FAQ
 
