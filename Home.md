@@ -1,4 +1,4 @@
-**Note: hyperlinked images that point to nowhere are coming soon**
+**Note: hyperlinked images that point to nowhere means the figure is coming soon**
 
 ## Table of Contents
 - [Statement of Purpose](#statement-of-purpose)
