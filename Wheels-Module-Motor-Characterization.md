@@ -17,6 +17,9 @@ input to the controller architecture used in the core system, and second, some o
 techniques for getting usable speed measurements require predictions of what the system ought to 
 be doing based on the command given. These filters have a special name: state observers.
 
+All of the contents of this page merely serve to provide context for the provided characterization
+code, as well as ensure that you are properly configured to collect data.
+
 ## Constraints
 The process of system identification in this case will have some limitations due to the nature of 
 not only the wheels module itself, but also the open-source nature of this project. Often, in 
