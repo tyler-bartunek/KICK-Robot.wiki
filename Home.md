@@ -4,6 +4,8 @@
 - [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started)
 - [Core System Overview](#core-system-overview)
   - [Rails](#rails)
+  - [Power Distribution](#power distribution)
+  - [Core Software on Pi](#core-software-on-pi)
 - [FAQ](#faq)
 - [License](#license)
 
@@ -36,7 +38,24 @@ The ShoeBot is designed to be powered by a single 4S LiPo battery, though there 
 battery should one be interested in that. This battery connects through a fuse to a voltage divider for a quick and 
 dirty estimate of the state of charge for the battery via the voltage measured by the connected ADS1115 module.
 
-From there, the power goes to one of four buck and buck-boost modules to regulate at either a steady 3.3, 5, or 12 V.  
+From there, the power goes to one of four buck and buck-boost modules to regulate at either a steady 3.3, 5, or 12 V.
+This specifically looks like:
+
+- Battery -> S18F12V20: obtain 12V supply for actuators.
+- Battery -> LM2596: obtain 3.3V supply for module controllers (Pi Picos). 
+- Battery -> S18F12V20 -> 5V micro USB buck for central raspberry pi.
+ 
+Note that in the case of the LM2596, that one is an adjustable buck converter, so you will need a digital multimeter
+to calibrate it to output 3.3V. For the second S18F12V20 and the micro USB buck, the latter buck converter requires
+12V input and connecting to the pi through the micro USB ensures that we leverage the built-in polyfuse for additional
+protection on one of the most expensive components. 
+
+### Core Software on Pi
+This is coming soon, but once it is developed and tested this section will have a description and diagram outlining
+the way that the pi will continuously monitor the battery level as well as scan the modules and check for valid
+configurations.
+
+[diagram coming soon]()
 
 ## FAQ
 
