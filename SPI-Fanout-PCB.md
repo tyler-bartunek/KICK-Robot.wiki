@@ -8,6 +8,9 @@
 ## Overview
 This system presently communicates with locomotion hardware modules over SPI to facilitate both high-speed transactions for configurations where that matters as well as ease of identifying module configurations and approximate layout. Included as an optional component are the schematic and KiCad board file for a PCB that handles fanning out the SPI communication.
 
+KiCad files for the optional custom PCB for fanning out the SPI communication are included in the hardware directory, from which you can modify/augment the design and generate your own gerber files for production. Validation for this design is still ongoing, use at modest speeds and keep the wires to each module the same length. Note that while the design uses JST 2.5 mm pitch connectors for wire connections, due to clearance issues with the raspberry pi standoffs it is recommended to just solder the wires in directly.
+
+Note that this is presently a 4-layer board, so you will want to go with a supplier that can produce those for you at a cost you are comfortable with. 
 
 ## Chip Select
 To make this simpler, an SPI_Fanout class is under development. While we wait for that to finish, here's the breakdown of design intent for the fanout board plus a few practical tips.
