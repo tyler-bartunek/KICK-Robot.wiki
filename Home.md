@@ -2,7 +2,7 @@
 
 ## Table of Contents
 - [Statement of Purpose](#statement-of-purpose)
-- [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started)
+- [Getting Started](getting-started)
 - [Core System Overview](#core-system-overview)
   - [Rails](#rails)
   - [Power Distribution](#power-distribution)
@@ -20,6 +20,11 @@ iron. Additional custom hardware files are provided to facilitate wiring, but ar
 
 The guiding philosophy is that if you have a box, soldering iron, basic fasteners, and a 3D printer then you should be 
 able to put this system together.
+
+## Getting Started
+The full instructions needed to get moving are detailed on the [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started) page.
+
+For the wheels module, another page of interest may be the [Wheels Module Motor Characterization](Getting Started](tyler-bartunek/ShoeBot/wiki/Wheels-Module-Motor-Characterization) page, as this covers how to get the wheels module calibrated and ready to go.
 
 ## Core System Overview
 
