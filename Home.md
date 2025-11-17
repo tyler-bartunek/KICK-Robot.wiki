@@ -24,7 +24,7 @@ able to put this system together.
 ## Getting Started
 The full instructions needed to get moving are detailed on the [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started) page.
 
-For the wheels module, another page of interest may be the [Wheels Module Motor Characterization](Getting Started](tyler-bartunek/ShoeBot/wiki/Wheels-Module-Motor-Characterization) page, as this covers how to get the wheels module calibrated and ready to go.
+For the wheels module, another page of interest may be the [Wheels Module Motor Characterization](tyler-bartunek/ShoeBot/wiki/Wheels-Module-Motor-Characterization) page, as this covers how to get the wheels module calibrated and ready to go.
 
 ## Core System Overview
 
