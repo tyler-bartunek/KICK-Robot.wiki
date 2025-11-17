@@ -3,10 +3,11 @@
 - [Constraints](#constraints)
   - [Required Supplies](#required-supplies)
 - [System Model](#system-model)
-- [Parameter Identification](#parameter-identification)
-  - [Data Collection Setup](#data-collection-setup)
+- [Parameter Identification Equations](#parameter-identification-equations)
   - [Parsing Steady-State and Time Constants](#parsing-steady-state-and-time-constants)
-  - [Uncertainty Propagation](#uncertainty-propagation)
+- [Data Collection Setup](#data-collection-setup)
+- [Post Processing](#post-processing)
+- [Uncertainty Propagation](#uncertainty-propagation)
 
 ## Overview
 Successful deployment of the wheels module requires something called system identification, which is
@@ -48,7 +49,7 @@ model being used, as well as require the below supplies.
 As mentioned under [constraints](#constraints), we will be using a simplified model of the dynamics of 
 a DC motor. Traditionally, a DC motor model would look like
 
-[DC motor model picture]()
+<img src = "https://github.com/tyler-bartunek/ShoeBot/blob/main/images/Motor_Model_Diagram.svg" alt="Motor Model" width="750" align = "center">
 
 However, the identification of the inductance parameter _L_ would require specialized equipment or
 protocol. However, in many cases, this inductance is actually negligible. So, our defining equations
@@ -57,12 +58,12 @@ of motion for this system are:
 $$V - iR = K\omega $$
 $$J_{tot}\dot{\omega} + b\omega + c\mathbf{sgn}(\omega) = Ki$$
 
-Here, _b_ and _c_ are friction constants describing viscous damping in the motor as well as Coulomb 
+Here, _b_ and _c_ (the latter not depicted) are friction constants describing viscous damping in the motor as well as Coulomb 
 friction, and _K_ is both the back emf constant of the motor as well as the torque constant. As long
 as we stay in SI units (V, A, radians), these are equivalent numerically, hence why no distinction
 is being made here between the back emf and torque constants. 
 
-## Parameter Identification
+## Parameter Identification Equations
 For our purposes, we are interested in what is called the step response of the motor, or when the 
 input suddenly "steps" (abruptly changes) to a new level and remains constant for some window of time,
 which for original characterization was 15 seconds. The above model predicts that for a step input
@@ -102,8 +103,6 @@ $$J = \frac{bR+K^2}{R}\tau $$
 Armed with these relationships, we can now go into the exact details of how these values were
 obtained for each motor. 
 
-### Data Collection Setup
-
 ### Parsing Steady-State and Time Constants
 Something that can be a little tricky is extracting the steady-state speed and current, as well
 as the time constant of the motor. The reason for this is noise, which is a particular problem
@@ -133,7 +132,11 @@ $$\tau = \lim_{t\to\infty} -\frac{\theta - \omega_{ss}t}{\omega_{ss}}$$
 So take your encoder position measurements and your $\omega_{ss}$ estimate, multiply and divide accordingly,
 and take the average of the last 5 seconds of the recording to yield an estimate for $\tau$.
 
-### Uncertainty Propagation
+## Data Collection Setup
+
+## Post-Processing 
+
+## Uncertainty Propagation
 All of our measurements are going to come with some degree of uncertainty, which in turn creates
 uncertainty in our results from linear regression. This means that, while our regression gave us
 the least biased possible estimates of _R_, _K_, _b_, and _c_, there is still some uncertainty 
