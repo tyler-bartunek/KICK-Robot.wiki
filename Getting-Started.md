@@ -10,7 +10,7 @@ This page's purpose is to get you from zero to "Wheels" module and introduce the
 
 ## Required Materials
 
-# Basic Assembly
+## Basic Assembly
 As a preliminary to any assembly, it is first essential to have all of the parts. So begin with the [print guide](./docs/ShoeBot_Print_Guide.pdf)
 and your 3D printer to obtain the necessary 3d-printed custom parts. 
 
