@@ -3,6 +3,10 @@
 - [Constraints](#constraints)
   - [Required Supplies](#required-supplies)
 - [System Model](#system-model)
+- [Parameter Identification](#parameter-identification)
+  - [Data Collection Setup](#data-collection-setup)
+  - [Parsing Steady-State and Time Constants](#parsing-steady-state-and-time-constants)
+  - [Uncertainty Propagation](#uncertainty-propagation)
 
 ## Overview
 Successful deployment of the wheels module requires something called system identification, which is
@@ -94,3 +98,49 @@ $$J = \frac{bR+K^2}{R}\tau $$
 
 Armed with these relationships, we can now go into the exact details of how these values were
 obtained for each motor. 
+
+### Data Collection Setup
+
+### Parsing Steady-State and Time Constants
+Something that can be a little tricky is extracting the steady-state speed and current, as well
+as the time constant of the motor. The reason for this is noise, which is a particular problem
+for speed measurements based on encoder readings because that calculation amplifies noise. 
+
+For steady-state current, the solution is pretty simple: take the last 5 seconds or so of the 
+command interval and take the average current during that time. Works really well. 
+
+For speed, what you need to do is fit a line to the position data over that same last 5 seconds.
+This will yield the best possible steady-state speed estimate for that command. 
+
+Most tricky is the time constant, since this will likely be faster than the sampling rate of the 
+ADS1115 can capture. For this, we turn to mathematics and our simplified system model. Specifically,
+we know that 
+
+$$\theta_k = \omega_{k}\Delta t + \omega_{k-1}$$
+
+where the subscript k denotes the current time stamp, and k-1 the previous moment in time. Applying
+some calculus, we get that
+
+$$\theta(t) = \omega_{ss}\left[t-\tau\left(1-e^{-\tau/t}\right)\right] $$
+
+and with algebra and acknowledging that $\tau$ is the final value of $\tau\left(1-e^{-\tau/t}\right)$, we get that
+
+$$\tau = \lim_{t\to\infty} -\frac{\theta - \omega_{ss}t}{\omega_{ss}}$$
+
+So take your encoder position measurements and your $\omega_{ss}$ estimate, multiply and divide accordingly,
+and take the average of the last 5 seconds of the recording to yield an estimate for $\tau$.
+
+### Uncertainty Propagation
+All of our measurements are going to come with some degree of uncertainty, which in turn creates
+uncertainty in our results from linear regression. This means that, while our regression gave us
+the least biased possible estimates of _R_, _K_, _b_, and _c_, there is still some uncertainty 
+surrounding those estimates. In fact, the uncertainty around K actually should factor in to our
+calculation of b and c as well. This, paired with the uncertainty observed in $\tau$, suggests that
+we need an identification protocol that can properly balance the uncertainty in all of our parameters.
+
+Additionally, we need something that can account for the variability from one motor to another that can
+be observed in the plot for $V/\omega$ vs $i/\omega$ below.
+
+[Motor variability plot]()
+
+Enter Bayesian hierarchical linear regression and PyMC. 
