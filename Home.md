@@ -1,16 +1,9 @@
-Welcome to the ShoeBot wiki! For now, it looks like a copy-paste of the README (because it mostly is), but more excellent content is on its way!
 
 ## Table of Contents
 - [Statement of Purpose](#statement-of-purpose)
 - [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started)
-- [Module Descriptions](#module-descriptions)
-- [Hardware](#hardware)
-  - [Printed Components and Module Fit](#printed-components-and-module-fit)
-  - [Custom PCB for SPI](#custom-pcb-for-spi)
-- [Software](#software)
-  - [Communication Protocol](#communication-protocol)
-  - [Chip Select](#chip-select)
-  - [Future development](#future-development)
+- [Core System Overview](#core-system-overview)
+  - [Rails](#rails)
 - [FAQ](#faq)
 - [License](#license)
 
@@ -25,61 +18,25 @@ iron. Additional custom hardware files are provided to facilitate wiring, but ar
 The guiding philosophy is that if you have a box, soldering iron, basic fasteners, and a 3D printer then you should be 
 able to put this system together.
 
-## Module Descriptions
+## Core System Overview
 
-1. Wheels: This module consists of DC motors and mecanum wheels, represents minimal functional example.
-2. Shoeshine: Offers quadrupedal motion through use of servomotors
-3. HexaBox: Requires six mounts, offers six-legged locomotion through use of servomotors.
+### Rails
+As alluded to in the [Statement of Purpose](#statement-of-purpose), the heart of the ShoeBot ecosystem is the rail system
+that is clipped to the bottom of the box of interest. Each rail is 60 mm wide at its widest point, and has ridges placed
+at a 45 degree diagonal down the length for additional security at the connection. Each ridge is dimensioned to be 7.8 mm
+wide, with 8.2 mm troughs between ridges. 
 
-## Hardware
+You will notice that there are two styles of rails provided in the module, one referred to in the hardware files as "BaseMount"
+and another that specifies "BaseMount_Clips". The latter files have the actual clips intended for attaching the rail system
+to the exterior of the box through the necessary holes to be cut, while the former simply connect these clipped pieces. For
+maximum stability of design, it is recommended to alternate the rail pieces during assembly, e.g., clip - connector - clip. 
 
-### Printed Components and Module Fit
-Both STEP and STL files for all components to be printed are provided under the hardware directory, with directions for
-the base hardware and wheels module provided in the Quick-Start Guide. As modules are added, printing directions specific
-to those modules will be added to the docs directory. This system was prototyped using an Ender 3 V2 and Cura slicer using 
-PLA+, with dimensions set to reflect typical tolerances for that printer with the intent of clearance fits with minimal play between 
-mounting rails and modules. Nominal ridge width for the rail channels is 8 mm, but for the described printer setup a 7.8 mm 
-width with 8.2 mm gap between ridges was found to provide the desired fit. 
+### Power distribution
+The ShoeBot is designed to be powered by a single 4S LiPo battery, though there is a place provided to place a backup 
+battery should one be interested in that. This battery connects through a fuse to a voltage divider for a quick and 
+dirty estimate of the state of charge for the battery via the voltage measured by the connected ADS1115 module.
 
-### Custom PCB for SPI
-KiCad files for an optional custom PCB for fanning out the SPI communication are included, from which you can modify/augment the design
-and generate your own gerber files for production. Validation for this design is still ongoing, use at modest speeds and
-keep the wires to each module the same length. Note that while the design uses JST 2.5 mm pitch connectors for wire connections,
-due to clearance issues with the raspberry pi standoffs it is recommended to just solder the wires in directly.
-
-## Software
-
-### Communication Protocol
-This system presently communicates with locomotion hardware modules over SPI to facilitate both high-speed transactions
-for configurations where that matters as well as ease of identifying module configurations and approximate layout. Included 
-as an optional component are the schematic and KiCad board file for a PCB that handles fanning out the SPI communication.
-
-#### Chip Select 
-To make this simpler, an SPI_Fanout class is under development. While we wait for that to finish, here's the breakdown
-of design intent for the fanout board plus a few practical tips.
-
-In order to free up GPIO pins on the Raspberry Pi, it uses an 8-bit shift register to toggle chip select pins for each of
-the modules. On the optional PCB, this register is a 74HC595, and the following values correspond to the 
-following locations:
-
-1. Back Left: 0x7F
-2. Center Left: 0xBF
-3. Front Left: 0xDF
-4. Front Right: 0xEF
-5. Center Right: 0xF7
-6. Back Right: 0xFB
-
-If these values seem strange, it is because we are assuming **active-low** chip select, and these values ensure that the proper
-pin is low while all others are high. The easy way to sanity-check if the byte you are sending is correct is to figure out which 
-line you want to set low, figure out the binary value (in the case of the back-left connection, that would be 0x80), then invert.
-
-Also, this PCB assumes that the register is using SCK from the SPI bus to handle its shift-in clock. For that reason, it was
-necessary to deploy pigpio to set up an event listener on the SCK pin to detect the rising edge and send the each bit of that data on 
-that rising edge.
-
-#### Future development
-Much of the firmware is still under development, and additional details such as component IDs, synchronization, and timing
-requirements will be made available as that firmware is finalized. 
+From there, the power goes to one of four buck and buck-boost modules to regulate at either a steady 3.3, 5, or 12 V.  
 
 ## FAQ
 
