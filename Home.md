@@ -4,7 +4,7 @@
 - [Getting Started](tyler-bartunek/ShoeBot/wiki/Getting-Started)
 - [Core System Overview](#core-system-overview)
   - [Rails](#rails)
-  - [Power Distribution](#power distribution)
+  - [Power Distribution](#power-distribution)
   - [Core Software on Pi](#core-software-on-pi)
 - [FAQ](#faq)
 - [License](#license)
