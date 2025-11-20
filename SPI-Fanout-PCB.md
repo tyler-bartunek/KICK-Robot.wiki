@@ -30,6 +30,7 @@ Also, this PCB assumes that the register is using SCK from the SPI bus to handle
 ## Schematic and Layout
 
 [Schematic of Custom PCB]()
+<img src="https://www.github.com/tyler-bartunek/ShoeBot/images/wiki/SPI_Hub.svg" alt="Fanout Schematic" width="400" align = "center"/>
 
 [Layout of Custom PCB]()
 
