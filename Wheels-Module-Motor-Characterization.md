@@ -49,7 +49,7 @@ model being used, as well as require the below supplies.
 As mentioned under [constraints](#constraints), we will be using a simplified model of the dynamics of 
 a DC motor. Traditionally, a DC motor model would look like
 
-<img src = "https://github.com/tyler-bartunek/ShoeBot/blob/main/images/Motor_Model_Diagram.svg" alt="Motor Model" width="750" align = "center">
+<img src = "https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/Motor_Model_Diagram.svg" alt="Motor Model" width="750" align = "center">
 
 However, the identification of the inductance parameter _L_ would require specialized equipment or
 protocol. However, in many cases, this inductance is actually negligible. So, our defining equations
