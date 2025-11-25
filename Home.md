@@ -8,7 +8,6 @@
   - [Power Distribution](#power-distribution)
   - [Core Software on Pi](#core-software-on-pi)
 - [FAQ](#faq)
-- [License](#license)
 
 ## Statement of Purpose
 The ShoeBot framework is an open-source platform designed to make learning about and development of mobile robotic
