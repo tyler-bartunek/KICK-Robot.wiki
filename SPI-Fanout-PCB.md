@@ -27,21 +27,21 @@ All of these signals are bit-banged using the RPi.GPIO library.
 
 The following values correspond to the following locations:
 
-- Back Left: 0x01 & 0xFF
-- Center Left: 0x02 & 0xFF
-- Front Left: 0x04 & 0xFF
-- Front Right: 0x08 & 0xFF
-- Center Right: 0x10 & 0xFF
-- Back Right: 0x20 & 0xFF
+- Back Left: !(0x01)
+- Center Left: !(0x02)
+- Front Left: !(0x04)
+- Front Right: !(0x08)
+- Center Right: !(0x10)
+- Back Right: !(0x20)
 
-These values should be interpreted as applying a logical bitmask of 0xFF to each output of the register, with the bit mask converting from an active high to an active low CS signal. The way that the ROS packages are built, a bit order of MSB-first is assumed. 
+These values should be interpreted as sending an active low to shift register output associated with that CS line while keeping the other lines high, hence the binary not (!) operator in front of each of the binary values. The way that the ROS packages are built, a bit order of MSB-first is assumed. 
 
 For the actual SPI channel settings, the current ROS packages have hard-coded in the use of channel 0 in mode 0, with the clock speed set to 3200 Hz while in discovery mode, and 5 MHz during regular operation. 
 
 ## Schematic for Provided KiCAD files.
 
 <img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/SPI_Hub.png" alt="Fanout Schematic" width="1000" align = "center"/>
-Each of the blocks labeled "Left Front Peripheral" or similar have this general setup in them, only aligned with the wiring in the overall schematic.
+Each of the blocks labeled "Left Front Peripheral" or similar have this general setup in them, only aligned with the wiring in the overall schematic. Note that the enable line for the tri-state buffers is tied to the CS line for that harness point, so that way the receiving line is kept tri-stated when not reading that location.
 <img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/SPI_Hub_detail.png" alt="Fanout Schematic" width="1000" align = "center"/>
 
 ## Fab Settings and Replacement Components
