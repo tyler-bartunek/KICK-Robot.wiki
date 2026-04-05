@@ -15,7 +15,10 @@ systems accessible, modular, and affordable.
 
 A standardized 3D-printable rail mounting system allows for the creation of completely reconfigurable mobile robots,
 with pre-designed modules intended to be buildable with nothing more than a 3D printer, screwdriver, and a soldering 
-iron. Additional custom hardware files are provided to facilitate wiring, but are optional. 
+iron. Additional custom hardware files are provided to facilitate wiring, but use of that specific design is strictly
+optional. You will still want to use a shift register like the 74HC595 for toggling your CS lines with the SPI
+communication based on the way that the ROS stack is shaping up, otherwise you will need to rewrite the spi_driver
+package.
 
 The guiding philosophy is that if you have a box, soldering iron, basic fasteners, and a 3D printer then you should be 
 able to put this system together.
