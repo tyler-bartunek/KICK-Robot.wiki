@@ -121,8 +121,10 @@ So take your encoder position measurements and your $\omega_{ss}$ estimate, mult
 and take the average of the last 5 seconds of the recording to yield an estimate for $\tau$.
 
 ## Data Collection Setup
+**Description coming soon**
 
 ## Post-Processing 
+**Description coming soon**
 
 ## Uncertainty Propagation
 All of our measurements are going to come with some degree of uncertainty, which in turn creates
@@ -133,8 +135,10 @@ calculation of b and c as well. This, paired with the uncertainty observed in $\
 we need an identification protocol that can properly balance the uncertainty in all of our parameters.
 
 Additionally, we need something that can account for the variability from one motor to another that can
-be observed in the plot for $V/\omega$ vs $i/\omega$ below.
+be observed in the plot for $Ki_{ss}$ vs $\omega_{ss}$ below.
 
-[Motor variability plot]()
+<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/bc_fit.svg" alt="BC_fit" width="1000" align = "center"/>
 
 Enter Bayesian hierarchical linear regression and PyMC. 
+
+**Extended description coming soon**
