@@ -135,9 +135,9 @@ calculation of b and c as well. This, paired with the uncertainty observed in $\
 we need an identification protocol that can properly balance the uncertainty in all of our parameters.
 
 Additionally, we need something that can account for the variability from one motor to another that can
-be observed in the plot for $Ki_{ss}$ vs $\omega_{ss}$ below.
+be observed in the plot for $Ki_{ss}$ vs $\omega_{ss}$ below, with angular velocity measured in rad/s.
 
-<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/bc_fit.svg" alt="BC_fit" width="1000" align = "center"/>
+<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/bc_fit.SVG" alt="BC_fit" width="1000" align = "center"/>
 
 Enter Bayesian hierarchical linear regression and PyMC. 
 
