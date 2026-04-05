@@ -59,14 +59,23 @@ This specifically looks like:
 Note that in the case of the LM2596, that one is an adjustable buck converter, so you will need a digital multimeter
 to calibrate it to output 3.3V. For the second S18F12V20 and the micro USB buck, the latter buck converter requires
 12V input and connecting to the pi through the micro USB ensures that we leverage the built-in polyfuse for additional
-protection on one of the most expensive components. 
+protection on one of the most critical components. 
 
 ### Core Software on Pi
-This is coming soon, but once it is developed and tested this section will have a description and diagram outlining
-the way that the pi will continuously monitor the battery level as well as scan the modules and check for valid
-configurations.
+This code lives in its own repository at the moment: [link to repo](https://github.com/tyler-bartunek/ShoeBot_Pi)
 
-[flow chart]()
+Currently developing this in ROS2 (Jazzy Jalisco), with the following packages at this stage of development:
+
+- spi_driver: Basic skeleton in place, working on fault detection as well as custom msg and srv files. Responsible for the bus_hub node. 
+- battery_monitor: Template is down and .py file created in src, need to incorporate the ADS library and code from test scripts.
+
+Packages/nodes under consideration (subject to change as development progresses):
+- shoebot: main driver node, subscribes to the battery_info and traj_cmd topics and publishes command info to the bus_hub node.
+- path_planner: configurable to either accept manual input or perform path-planning operations based on available data.
+- kinematics: subscribes to data from the bus_hub node, computes dead-reckoning for where the robot believes itself to be based on module data.
+- perception_manager: looks for additional means of localization, publishes available data to a topic TBD.
+
+[ROS rqt graph]()
 
 ## FAQ
 
