@@ -40,7 +40,9 @@ For the actual SPI channel settings, the current ROS packages have hard-coded in
 
 ## Schematic for Provided KiCAD files.
 
-<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/SPI_Hub.svg" alt="Fanout Schematic" width="1000" align = "center"/>
+<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/SPI_Hub.png" alt="Fanout Schematic" width="1000" align = "center"/>
+Each of the blocks labeled "Left Front Peripheral" or similar have this general setup in them, only aligned with the wiring in the overall schematic.
+<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/SPI_Hub_detail.png" alt="Fanout Schematic" width="1000" align = "center"/>
 
 ## Fab Settings and Replacement Components
 
