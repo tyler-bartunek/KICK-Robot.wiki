@@ -1,5 +1,3 @@
-# Software Details
-
 As this project continues to grow in complexity, so too does the software. While the Home page does a serviceable job of explaining things at a high level, it has become apparent that this wiki needs a more in-depth writeup on the software in use on the Pi and Pico respectively.
 
 ## Transmission Protocol Overview
