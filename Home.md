@@ -65,20 +65,19 @@ to calibrate it to output 3.3V. For the second S18F12V20 and the micro USB buck,
 protection on one of the most critical components. 
 
 ### Core Software on Pi
-This code lives in its own repository at the moment: [link to repo](https://github.com/tyler-bartunek/ShoeBot_Pi)
+This code lives in its own repository at the moment: [link to repo](https://github.com/tyler-bartunek/KICK_Pi)
 
-Currently developing this in ROS2 (Jazzy Jalisco), with the following packages at this stage of development:
+Currently developing this in ROS2 (Jazzy Jalisco). Much of what follows is conjecture as of May 11, though basic communication between test versions of the kickbrain and bus\_hub nodes with echo modules has thus far been successful. 
 
-- spi_driver: Basic skeleton in place, working on fault detection as well as custom msg and srv files. Responsible for the bus_hub node. 
-- battery_monitor: Template is down and .py file created in src, need to incorporate the ADS library and code from test scripts.
+<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/ROS-graph.png" alt="ROS graph" width="1000" align = "center"/>
 
-Packages/nodes under consideration (subject to change as development progresses):
-- shoebot: main driver node, subscribes to the battery_info and traj_cmd topics and publishes command info to the bus_hub node.
-- path_planner: configurable to either accept manual input or perform path-planning operations based on available data.
-- kinematics: subscribes to data from the bus_hub node, computes dead-reckoning for where the robot believes itself to be based on module data.
-- perception_manager: looks for additional means of localization, publishes available data to a topic TBD.
+The KICK Robot platform in its basic form as seen above consists of at most four nodes. This is kept small to limit the number of transactions taking place across nodes using the ROS ecosystem, due to resource (RAM) constraints. 
 
-[ROS rqt graph]()
+1. Planner (swappable, future work): Generates movement commands, sends them to kickbrain over a command topic. 
+2. kickbot: Central node, accepts input from battery_monitoring and the motion planner. Triggers a system halt and/or shutdown when power levels get too low, detects configurations based on module connections, and implements the control loop. 
+3. bus\_hub: Polls each of the connection locations on the custom SPI Board, and manages transactions including error-checking via a checksum and a basic heartbeat message from the module (that the path and module ID are returned successfully on each transaction).
+4. battery\_monitor: Monitors battery levels using an external 16-bit ADC and voltage divider circuit. 
+
 
 ## FAQ
 
