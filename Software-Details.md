@@ -47,7 +47,7 @@ Once you have your configuration kinematics defined, you go to the \_\_init\_\_.
 
 __**Note that 0x00 is reserved as the "no connection" module ID, so your frozenset will need to include it if any connection points on the harness are disconnected**__
 
-## Pic Code (Modules)
+## Pico Code (Modules)
 Similarly, the module code is written in a way to facilitate users writing their own custom module definitions. In fact, it's a conceptually identical process. 
 
 The core code to deploy on the pico for each module is organized as follows:
