@@ -1,17 +1,20 @@
 As this project continues to grow in complexity, so too does the software. While the Home page does a serviceable job of explaining things at a high level, it has become apparent that this wiki needs a more in-depth writeup on the software in use on the Pi and Pico respectively.
 
+#Contents
+
+
 ## Transmission Protocol Overview
 The KICK Platform makes use of an asymmetric 6-byte communication protocol that has a heartbeat message and checksums to verify message validity.
 
 On the host (Pi) side:
-| Start of Frame | Header | Module ID | Data High Byte | Data Low Byte | Checksum |
-|----------------|--------|-----------|----------------|---------------|----------|
-| 0xBF | 0xF0 \| (path & 0x7) | 0x00 (no connection) | uint8_t | uint8_t | uint8_t sum(header, ID, data) | 
+| Start of Frame | Header | Module ID | Data (4 bytes) | Checksum |
+|----------------|--------|-----------|----------------|----------|
+| 0xBF | 0xF0 \| (path & 0x7) | 0x00 (no connection) | uint8_t[4] | uint8_t sum(header, ID, data) | 
 
 On the module (Pico) side:
-| Header | Module ID | Data High Byte | Data Low Byte | Checksum | End of Frame |
-|--------|-----------|----------------|---------------|----------|--------------|
-| 0xF0 \| (path & 0x7) | uint8_t | uint8_t | uint8_t | uint8_t sum(header, ID, data) | 0xBF|
+| Header | Module ID | Data (4 bytes) | Checksum | End of Frame |
+|--------|-----------|----------------|----------|--------------|
+| 0xF0 \| (path & 0x7) | uint8_t | uint8_t[4] | uint8_t sum(header, ID, data) | 0xBF|
 
 On device discovery, the module and pi "handshake" by trading details about which SPI harness connection point (path) is being scanned and what module ID has been connected. Both devices acknowledge a connection when the Pi receives back the correct path from the module, and the module receives the correct module ID from the Pi. The Pi defaults to a 0x00 module ID, which is the reserved signal for "no connection". 
 
@@ -22,7 +25,7 @@ At a basic level, we have a set of points in a network that are connected by lin
 
 The KICK Robot platform in its basic form as seen above consists of at most four nodes. This is kept small to limit the number of transactions taking place across nodes using the ROS ecosystem, due to resource (RAM) constraints. 
 
-1. Planner (swappable, future work): Generates movement commands, sends them to kickbrain over a command topic. 
+1. Planner (swappable, current work as part of Desktop GUI): Generates movement commands, sends them to kickbot over a command topic.
 2. kickbot: Central node, accepts input from battery_monitoring and the motion planner. Triggers a system halt and/or shutdown when power levels get too low, detects configurations based on module connections, and implements the control loop. 
 3. bus\_hub: Polls each of the connection locations on the custom SPI Board, and manages transactions including error-checking via a checksum and a basic heartbeat message from the module (that the path and module ID are returned successfully on each transaction).
 4. battery\_monitor: Monitors battery levels using an external 16-bit ADC and voltage divider circuit. 
