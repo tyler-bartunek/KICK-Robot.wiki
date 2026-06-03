@@ -1,10 +1,10 @@
 As this project continues to grow in complexity, so too does the software. While the Home page does a serviceable job of explaining things at a high level, it has become apparent that this wiki needs a more in-depth writeup on the software in use on the Pi and Pico respectively.
 
-# Contents
-- [Transmission Protocol Overview](transmission-protocol-overview)
-- [Pi (KICK ROS)](pi-kick-ros)
-  - [Configurations](configurations)
-- [Pico Code](pico-code)
+## Contents
+- [Transmission Protocol Overview](#transmission-protocol-overview)
+- [Pi (KICK ROS)](#pi-kick-ros)
+  - [Configurations](#configurations)
+- [Pico Code](#pico-code)
 
 
 ## Transmission Protocol Overview
