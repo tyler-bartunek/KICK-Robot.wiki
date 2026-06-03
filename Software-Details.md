@@ -4,7 +4,7 @@ As this project continues to grow in complexity, so too does the software. While
 - [Transmission Protocol Overview](#transmission-protocol-overview)
 - [Pi (KICK ROS)](#pi-kick-ros)
   - [Configurations](#configurations)
-- [Pico Code](#pico-code)
+- [Pico Code](#pico-code-modules)
 
 
 ## Transmission Protocol Overview
