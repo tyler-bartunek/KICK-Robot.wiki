@@ -141,8 +141,8 @@ In the provided Arduino code for motor characterization, please observe the foll
 | 3 | Encoder Channel |
 | 6 | IN1 |
 | 9 | IN2 |
-| A4 | SCL |
-| A5 | SDA |
+| A4 | SDA |
+| A5 | SCL |
 
 This Arduino code executes the following finite state machine to automatically run through a cell of the characterization protocol design.
 
