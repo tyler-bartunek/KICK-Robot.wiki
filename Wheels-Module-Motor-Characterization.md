@@ -121,7 +121,34 @@ So take your encoder position measurements and your $\omega_{ss}$ estimate, mult
 and take the average of the last 5 seconds of the recording to yield an estimate for $\tau$.
 
 ## Data Collection Setup
-**Description coming soon**
+Below is provided a fritzing diagram of the electrical setup for the motor characterization data collection,
+with the encoder lines and wall wart connections omitted to clarify things. <br>
+
+<img src="https://github.com/tyler-bartunek/KICK-Robot/blob/main/images/wiki/motor_characterization_fritzing_diagram.png" alt="Motor Fritzing" width="1000" align = "center"/>
+
+Here you can see the ADS1115 connected to get a voltage measurement across the shunt resistors, each with a value of 1 Ohm. These resistors are 
+set in parallel to achieve a target equivalent resistance of 0.25 Ohms, though for exactness I measured the resistance of each 5 times using a
+digital multimeter and computed the equivalent resistance using the averages of the measurements for each resistor. 
+
+**Crucial detail: shunt resistance is placed in series with the low end of the motor, the ADS1115 will be fried if you connect it to the high end. For "forward" motion, the screw terminal motor output immediately adjacent to power input should be the high-side.**
+ 
+### Arduino Code
+In the provided Arduino code for motor characterization, please observe the following pinouts:
+
+| Pin | Connection |
+|-----|------------|
+| 2 | Encoder Channel |
+| 3 | Encoder Channel |
+| 6 | IN1 |
+| 9 | IN2 |
+| A4 | SCL |
+| A5 | SDA |
+
+This Arduino code executes the following finite state machine to automatically run through a cell of the characterization protocol design.
+
+<img src="https://github.com/tyler-bartunek/KICK-Robot/blob/main/images/wiki/MotorStateMachine.png" alt="Motor Fritzing" width="1000" align = "center"/>
+
+**Detailed breakdown of this state machine coming soon**
 
 ## Post-Processing 
 **Description coming soon**
