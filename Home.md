@@ -69,7 +69,7 @@ This code lives in its own repository at the moment: [link to repo](https://gith
 
 Currently developing this in ROS2 (Jazzy Jalisco). Much of what follows is conjecture as of May 11, though basic communication between test versions of the kickbrain and bus\_hub nodes with echo modules has thus far been successful. 
 
-<img src="https://github.com/tyler-bartunek/ShoeBot/blob/main/images/wiki/ROS-graph.png" alt="ROS graph" width="1000" align = "center"/>
+<img src="https://github.com/tyler-bartunek/KICK-Robot/blob/main/images/wiki/ROS-graph.png" alt="ROS graph" width="1000" align = "center"/>
 
 The KICK Robot platform in its basic form as seen above consists of at most four nodes. This is kept small to limit the number of transactions taking place across nodes using the ROS ecosystem, due to resource (RAM) constraints. 
 
