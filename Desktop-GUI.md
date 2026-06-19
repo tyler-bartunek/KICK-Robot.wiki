@@ -8,7 +8,7 @@
 - [Status Bar](#status-bar)
 - [Modules Menu](#modules-menu)
 - [Main Window](#main-window)
-  - [Rail Configuration Page](#rail-configuration-page)
+  - [Hardware Configuration Page](#hardware-configuration-page)
   - [Sensor Configuration Page](#sensor-configuration-page)
   - [SLAM Page](#slam-page)
 - [Fault Log](#fault-log)
@@ -21,6 +21,9 @@ The KICK Robot ecosystem includes a desktop application developed in PyQt in ord
 - Facilitate initial hardware configuration
 - Let the user alter specific rail locations for detected modules to increase accuracy
 - Allow use of higher-level planning algorithms on limited robot hardware.
+
+**The below image is a temporary visual of the disconnected GUI. It will be replaced when the backend is complete.**
+<img src="https://github.com/tyler-bartunek/KICK-Robot/blob/main/images/wiki/GUI_Overview_Sample.png" alt="GUI Example" width="1000" align = "center"/>
 
 [GUI Window]()
 
@@ -40,7 +43,7 @@ The KICK Robot ecosystem includes a desktop application developed in PyQt in ord
 ## Main Window
 [Main window Screenshot]()
 
-### Rail Configuration Page
+### Hardware Configuration Page
 
 ### Sensor Configuration Page
 [Sensor Config Screenshot]()
