@@ -10,7 +10,7 @@
 - [FAQ](#faq)
 
 ## Statement of Purpose
-The ShoeBot framework is an open-source platform designed to make learning about and development of mobile robotic
+The KICK Robot framework is an open-source platform designed to make learning about and development of mobile robotic
 systems accessible, modular, and affordable. 
 
 A standardized 3D-printable rail mounting system allows for the creation of completely reconfigurable mobile robots,
@@ -31,7 +31,7 @@ The full instructions needed to get moving are detailed on the [Getting Started]
 ## Core System Overview
 
 ### Rails
-As alluded to in the [Statement of Purpose](#statement-of-purpose), the heart of the ShoeBot ecosystem is the rail system
+As alluded to in the [Statement of Purpose](#statement-of-purpose), the heart of the KICK ecosystem is the rail system
 that is clipped to the bottom of the box of interest. Each rail is 60 mm wide at its widest point, and has ridges placed
 at a 45 degree diagonal down the length for additional security at the connection. Each ridge is dimensioned to be 7.8 mm
 wide, with 8.2 mm troughs between ridges. 
@@ -46,7 +46,7 @@ maximum stability of design, it is recommended to alternate the rail pieces duri
 [Rail assembly diagram]() 
 
 ### Power distribution
-The ShoeBot is designed to be powered by a single 4S LiPo battery, though there is a place provided to place a backup 
+Each KICK robot is designed to be powered by a single 4S LiPo battery, though there is a place provided to place a backup 
 battery should one be interested in that. This battery connects through a fuse to a voltage divider for a quick and 
 dirty estimate of the state of charge for the battery via the voltage measured by the connected ADS1115 module.
 
@@ -56,6 +56,7 @@ This specifically looks like:
 [Power distribution diagram]()
 
 - Battery -> S18F12V20: obtain 12V supply for actuators.
+- Battery -> Mini 3.3 V regulators (will get part ID soon, Amazon wasn't helpful): ADS1115
 - Battery -> LM2596: obtain 3.3V supply for module controllers (Pi Picos). 
 - Battery -> S18F12V20 -> 5V micro USB buck for central raspberry pi.
  
@@ -67,17 +68,20 @@ protection on one of the most critical components.
 ### Core Software on Pi
 This code lives in its own repository at the moment: [link to repo](https://github.com/tyler-bartunek/KICK_Pi)
 
-Currently developing this in ROS2 (Jazzy Jalisco). Much of what follows is conjecture as of May 11, though basic communication between test versions of the kickbrain and bus\_hub nodes with echo modules has thus far been successful. 
+Currently developing this in ROS2 (Jazzy Jalisco). Some of what follows is conjecture as of September 24, though basic communication between test versions of the kickbrain and bus\_hub nodes with and actual wheels module prototype has been successful. Additionally, the test version of the kickbrain node has also successfully sent information to the Desktop GUI such as the number of devices connected as well as the pseudo-battery state.  
 
 <img src="https://github.com/tyler-bartunek/KICK-Robot/blob/main/images/wiki/ROS-graph.png" alt="ROS graph" width="1000" align = "center"/>
 
 The KICK Robot platform in its basic form as seen above consists of at most four nodes. This is kept small to limit the number of transactions taking place across nodes using the ROS ecosystem, due to resource (RAM) constraints. 
 
-1. Planner (swappable, future work): Generates movement commands, sends them to kickbrain over a command topic. 
-2. kickbot: Central node, accepts input from battery_monitoring and the motion planner. Triggers a system halt and/or shutdown when power levels get too low, detects configurations based on module connections, and implements the control loop. 
+1. Planner (swappable, lives within the Desktop App): Generates movement commands, sends them to kickbrain over a command topic. 
+2. kickbot: Central node, accepts input from battery_monitoring and the motion planner. Triggers a system halt and/or shutdown when power levels get too low, detects configurations based on module connections, and executes the operational-space control loop. 
 3. bus\_hub: Polls each of the connection locations on the custom SPI Board, and manages transactions including error-checking via a checksum and a basic heartbeat message from the module (that the path and module ID are returned successfully on each transaction).
 4. battery\_monitor: Monitors battery levels using an external 16-bit ADC and voltage divider circuit. 
 
+The ROS software also includes another package specifically for keeping track of kinematic configurations, which the kickbrain node chooses between. This is where the feedback control is actually implemented, allowing the kickbrain to sit at a higher level of abstraction where it only has to worry about the last command and last computed center of mass velocity. 
+
+There are also plans to implement a perception package that deals with running different sensor types and downsampling strategies for them, but first the goal is to have the manual gamepad style controller operational with the wheels module. 
 
 ## FAQ
 
